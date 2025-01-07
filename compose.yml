@@ -1,0 +1,9 @@
+services:
+  app:
+    image: datluongdayone/github_bot:1.0
+    volumes:
+      - ./.env:/app/.env
+      - ./webhook.log:/app/webhook.log
+    ports:
+      - "3000:3000"
+    restart: always
