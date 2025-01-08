@@ -23,7 +23,19 @@ const formatMessage = (body) => {
     const pusher = workflow_run.head_commit?.author?.name || sender?.login || "unknown";
     const commitId = workflow_run.head_commit?.id || "unknown commit ID";
 
-    const timestamp = new Date(workflow_run.created_at).toLocaleString('en-US', { timeZone: 'Asia/Bangkok' });
+    const utcTimestamp = new Date(workflow_run.created_at);
+    utcTimestamp.setHours(utcTimestamp.getHours() + 7);
+
+    const timestamp = utcTimestamp.toLocaleString('en-US', {
+        hour12: true,
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric'
+    });
 
     return {
         msg_type: "text",
