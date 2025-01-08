@@ -22,7 +22,8 @@ const formatMessage = (body) => {
     const commitMessage = workflow_run.head_commit?.message || "No commit message provided";
     const pusher = workflow_run.head_commit?.author?.name || sender?.login || "unknown";
     const commitId = workflow_run.head_commit?.id || "unknown commit ID";
-    const timestamp = new Date(workflow_run.created_at).toLocaleString();
+
+    const timestamp = new Date(workflow_run.created_at).toLocaleString('en-US', { timeZone: 'Asia/Bangkok' });
 
     return {
         msg_type: "text",
